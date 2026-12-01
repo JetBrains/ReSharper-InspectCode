@@ -104,7 +104,7 @@ runs:
   using: composite
   steps:
   - name: Setup .NET
-    uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6
+    uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
     with:
       dotnet-version: ${{ inputs.dotnet-version }}
   - name: Install ReSharper command line tools
@@ -172,7 +172,7 @@ runs:
       "report-format=${{ inputs.format }}" >> $env:GITHUB_OUTPUT
   - name: Upload SARIF file
     if: inputs.format == 'Sarif' && inputs.upload-sarif == 'true'
-    uses: github/codeql-action/upload-sarif@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+    uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
     with:
       sarif_file: ${{ inputs.output }}
       category: resharper-inspectcode
